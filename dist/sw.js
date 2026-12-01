@@ -1,6 +1,6 @@
 // Bump the cache version when releasing changes to the offline files.
 const cachePrefix = 'looplab-offline-';
-const cacheName = cachePrefix + '45';
+const cacheName = cachePrefix + '46';
 const scope = self.registration.scope;
 const files = [
   'index.html', 'style.css', 'studio-ui.css', 'vendor/fonts/fonts.css', 'app.js', 'dance-stage.js', 'core.js', 'demo-song.js', 'audio.js', 'sounds.js',
