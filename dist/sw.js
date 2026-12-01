@@ -1,11 +1,15 @@
 // Bump the cache version when releasing changes to the offline files.
 const cachePrefix = 'looplab-offline-';
-const cacheName = cachePrefix + '44';
+const cacheName = cachePrefix + '45';
 const scope = self.registration.scope;
 const files = [
-  'index.html', 'style.css', 'app.js', 'dance-stage.js', 'core.js', 'demo-song.js', 'audio.js', 'sounds.js',
+  'index.html', 'style.css', 'studio-ui.css', 'vendor/fonts/fonts.css', 'app.js', 'dance-stage.js', 'core.js', 'demo-song.js', 'audio.js', 'sounds.js',
   'mp3-worker.js', 'vendor/lame.min.js', 'science-chicken.svg',
-  'science-chicken-blink.svg', 'manifest.webmanifest', 'app-icon-192.png', 'app-icon-512.png'
+  'science-chicken-blink.svg', 'manifest.webmanifest', 'app-icon-192.png', 'app-icon-512.png',
+  'vendor/fonts/dm-sans-400.woff', 'vendor/fonts/dm-sans-500.woff',
+  'vendor/fonts/dm-sans-600.woff', 'vendor/fonts/dm-sans-700.woff',
+  'vendor/fonts/space-grotesk-400.woff', 'vendor/fonts/space-grotesk-500.woff',
+  'vendor/fonts/space-grotesk-600.woff', 'vendor/fonts/space-grotesk-700.woff'
 ];
 const appFiles = new Set(files.map(file => new URL(file, scope).href));
 const shell = new URL('index.html', scope).href;

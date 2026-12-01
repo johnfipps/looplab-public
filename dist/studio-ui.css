@@ -1,0 +1,240 @@
+/* Shared sizing and responsive layout. Keep these rules after the legacy theme. */
+:root{--muted:#a6b0ac;color-scheme:dark;--ui-font:'DM Sans',system-ui,sans-serif;--heading-font:'Space Grotesk',system-ui,sans-serif}
+body{font:16px var(--ui-font)}
+button,input,select,textarea{font-family:var(--ui-font)}
+button,select{font-size:14px}
+button:disabled{cursor:default;opacity:.5}
+button:disabled:hover{background:#242a29;border-color:#3b4240}
+main{padding:16px clamp(14px,2.5vw,38px) 0}
+body>header{min-height:76px;padding:8px clamp(14px,2.5vw,38px);grid-template-columns:190px minmax(0,1fr) 190px}
+#help{width:42px;height:38px}
+#saveState{font-size:12px}
+#title{font-family:var(--heading-font)}
+.intro{gap:16px;margin-bottom:14px}
+.intro .eyebrow{font-size:12px;line-height:1.4;letter-spacing:1px}
+.fileActions{gap:6px}
+.fileActions button{font-size:14px;min-height:38px;padding:7px 10px;gap:6px}
+.fileActions button>span:last-child{transform:none}
+.fileIcon{width:20px;height:20px;flex:none;display:block}
+.fileActions button[aria-busy=true] .fileIcon{animation:exportPulse 1s ease-in-out infinite alternate}
+@keyframes exportPulse{from{opacity:.35}to{opacity:1}}
+.demoAction{margin-top:6px}
+.skipLink{position:fixed;left:16px;top:-100px;z-index:40;padding:10px 16px;border-radius:6px;background:var(--accent);color:#172013}
+.skipLink:focus{top:10px}
+
+/* The readouts and swing share a column at desktop sizes. */
+.transportPanel{margin-bottom:14px}
+.transportPanel .transport{
+ display:grid;grid-template-columns:minmax(330px,1fr) minmax(250px,1fr) minmax(315px,1fr);
+ grid-template-areas:'master readouts midi' 'extras swing status';grid-template-rows:auto auto;
+ gap:10px 14px;padding:12px 16px;
+}
+.transportPanel .transport::before{display:none}
+.transportLeftTop{grid-area:master;justify-content:flex-start}
+.transportLeftTop .master{flex-direction:column;align-items:flex-start;gap:3px}
+.transportLeftTop .master label,.transport>.swingLabel{font-size:14px;letter-spacing:.6px}
+.transport .master input,#master,#swing,.transport>.swingLabel input{width:100px}
+.transportReadouts{grid-area:readouts;gap:20px;justify-content:center;align-items:start}
+.transportReadouts :is(.tempo label,.position small){font:12px/16px var(--ui-font);letter-spacing:1.4px}
+.transportReadouts :is(.tempo input,#position){font-family:var(--heading-font);font-size:var(--readout-size);font-variant-numeric:tabular-nums}
+.transport .tempo input{width:84px}
+.transport .tempo>span{font-size:11px}
+.tempoArrows button{width:22px;height:19px}
+.transportOutput{grid-area:midi;display:flex;justify-content:flex-end;justify-items:initial;align-items:center}
+.midiControls{flex-wrap:nowrap;gap:6px}
+.transportOutput :is(#midi,#midiQuantize){width:auto;height:38px;font-size:13px;padding:7px 9px}
+.transportOutput #midi{min-width:140px}
+.transportExtras{grid-area:extras;justify-content:flex-start;flex-wrap:wrap;gap:6px;border:0;padding:0}
+.transportExtras button{height:34px;font-size:13px;padding:0 9px}
+.transport .metroLevel{font:11px var(--ui-font);letter-spacing:0;gap:5px}
+.transport .metroLevel input{width:60px}
+.transport .metroLevel output{width:31px;font-size:12px}
+.transport>.swingLabel{grid-area:swing;justify-content:center;gap:9px;justify-self:center;margin:0;max-width:none}
+.swingLabel output{font:13px monospace;width:36px}
+.transportMidiBottom{grid-area:status;display:flex;justify-content:flex-end}
+.transportMidiBottom .status{display:block;font:12px/1.4 var(--ui-font);text-align:right}
+.transportShelf{padding:6px 12px;overflow:visible}
+.transportStrip{gap:5px;padding:4px}
+.transportStrip button,#chickenPlay{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.transportIcon{width:15px;height:15px;flex:none;vertical-align:middle}
+#primaryTransport button{font-size:14px;padding:5px 10px;height:40px}
+#primaryTransport :is(#undo,#redo){min-width:68px}
+
+/* Keep the song readable while preserving the two rows of eight bars. */
+.arrangement{margin-bottom:14px}
+.sectionhead{padding:12px 16px}
+.arrangement .modeButtons{margin:0;gap:7px}
+.arrangement .modeButtons button{font:600 22px/1.1 var(--heading-font);padding:7px 13px;min-height:40px}
+.sectionhead .patternActions button{height:32px;font-size:13px;padding:5px 10px}
+.patternTools{display:grid;grid-template-columns:minmax(0,1fr) 145px auto 34px;gap:8px;padding:10px 16px}
+#patterns{min-width:0;max-height:136px;overflow:auto;padding:2px}
+#patterns .patternTab{font-size:13px;line-height:1.2;padding:7px 10px;min-height:32px}
+#patterns .patternTab.selected{box-shadow:inset 0 -2px var(--pattern)}
+#patternName{font-size:14px;width:100%;max-width:none}
+.patternColorLabel{font-size:12px;gap:5px}
+.patternColorLabel input{width:34px}
+#deletePattern{width:34px}
+.songTools{padding:10px 16px;gap:6px 10px}
+.songLabel{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;min-width:0;font:700 14px/1.3 var(--ui-font)}
+.songLabel small{display:inline;font:12px var(--ui-font);margin:0}
+.songCount{font:12px monospace;margin:0;color:var(--muted)}
+#songSelection{flex-basis:100%;font:13px/1.4 var(--ui-font);color:var(--text)}
+#songSelection:empty{display:none}
+.songTools>button{font-size:13px;padding:7px 10px;min-height:32px}
+#songSlots{padding:4px;column-gap:7px}
+#songSlots>.songSlot{padding:4px 2px}
+#songSlots>.songSlot>button:first-child{font-size:12px;min-height:28px;padding:3px 4px}
+#songTurn{height:18px}
+.songSlot.selectedSongSlot{box-shadow:inset 0 0 0 2px #eef1e9}
+.songSlot.playing{outline:2px solid var(--pattern);outline-offset:1px}
+
+/* Names, instruments and mixer columns have independent space. */
+.sequencer .sectionhead :is(#drumKit,#clear){height:32px;font-size:13px}
+.kitControl{font-size:13px}
+.scroll{padding:10px 16px 8px;scrollbar-color:#647069 #202623}
+.stepgrid{column-gap:5px;row-gap:4px}
+.stepnum{font:11px/1.3 monospace;color:var(--muted)}
+.mixerHeader{font:10px/1.3 monospace;color:var(--muted);letter-spacing:0}
+.stepnum{padding:2px 0 5px}
+.trackFields{gap:2px}
+.trackFields .trackName{font-size:14px;line-height:1.2}
+.trackFields select{height:22px;font-size:12px;padding:1px 3px}
+.trackIndex .trackSelect{font-size:18px}
+.trackCell{padding:1px 3px}
+.trackSelect:focus-visible,.step:focus-visible{outline:2px solid #fff;outline-offset:2px;z-index:2}
+.sequencerfoot,.pianofoot{font:12px/1.5 var(--ui-font);padding:8px 16px;flex-wrap:wrap;gap:5px 12px}
+.sequencerfoot>span:last-child{font:12px/1.5 var(--ui-font);display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#padSettings{font-size:12px;padding:3px 7px}
+.lower{margin-top:6px;gap:6px;grid-template-columns:minmax(0,1fr)}
+
+/* Fixed columns stop the FX dials shifting when a track name changes. */
+.pianoControlBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 10px;overflow:visible}
+.pianoControlBar .compactSound{width:100%;min-width:0}
+.pianoControlBar .soundbody{display:grid;grid-template-columns:150px 220px minmax(0,1fr);align-items:center;gap:10px;padding:0;overflow:visible}
+.pianoControlBar .soundSummary{width:150px;display:block}
+.compactSound .soundSummary h2{font-family:var(--heading-font);margin-bottom:3px}
+.pianoControlBar .fxTrack{display:block;font-size:12px;line-height:1.3;white-space:normal}
+.pianoControlBar #soundTrack{font-size:11px;letter-spacing:.5px}
+.pianoControlBar #fxTrackName{font-size:12px;line-height:1.3;overflow:visible;text-overflow:clip}
+.pianoControlBar .expressionControls{grid-column:auto;grid-row:auto;gap:5px;padding:0;border:0;align-items:center}
+.pianoControlBar .expressionControls .field{width:80px;flex:none;grid-template-rows:17px 20px;margin:0;font-size:11px;white-space:nowrap}
+.expressionControls .field output{font-size:10px}
+.pianoControlBar #centerBend{height:24px;padding:2px 4px;font-size:11px}
+.pianoControlBar .soundShaping{grid-column:auto;grid-row:auto;min-width:0;padding:0;border:0}
+.pianoControlBar .fxBlock{padding:0;border:0;width:100%}
+.pianoControlBar .fxBlock .knobRow{flex:1;flex-wrap:nowrap;justify-content:space-between;gap:2px;width:100%}
+.pianoControlBar .soundbody .knob{flex:0 1 42px;min-width:42px;gap:2px;margin:0;font-size:12px}
+.pianoControlBar .soundbody .knob:last-child{flex-basis:60px;min-width:60px}
+.pianoControlBar .soundbody .knob:has(#filter){flex-basis:54px;min-width:54px}
+.pianoControlBar .knobLabel{white-space:nowrap;line-height:15px}
+.pianoControlBar .knobDial{width:30px;height:30px}
+.pianoControlBar .knob output{font:11px/13px monospace;min-width:0;white-space:nowrap}
+.pianoControlBar #lowerTransport{margin:0;padding:0;overflow:visible}
+.pianoControlBar .transportStrip{gap:3px;padding:3px}
+.pianoControlBar .transportStrip button{font-size:13px;height:34px;padding:3px 7px}
+.pianoControlBar .transportStrip :is(#stopLower,#undoLower,#redoLower){min-width:0}
+
+.piano .sectionhead{gap:8px 16px}
+.piano .sectionhead>div:last-child{gap:6px}
+.piano .sectionhead label{font-size:14px}
+.piano .sectionhead :is(#length,#selectNotes,#copyNotes,#pasteNotes,#fullLevel,#clearNotes){height:32px;font-size:13px;padding:5px 9px}
+.rollwrap{padding:0 16px;max-height:365px;touch-action:pan-x pan-y;scrollbar-color:#647069 #202623}
+.rollnum{font-size:11px;height:24px;padding-top:4px}
+.key{font-size:11px}
+#roll .note:focus-visible{outline:2px solid #fff;outline-offset:-2px;z-index:2}
+#roll .key:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:3}
+.pianofoot>span{display:inline;white-space:nowrap}
+footer{font-size:12px;padding:18px 0;gap:10px;flex-wrap:wrap}
+dialog{font-size:16px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:24px;overflow:auto}
+dialog .field,dialog details,dialog .hint{font-size:14px}
+dialog .field :is(input,select){font-size:14px}
+dialog h2{font-family:var(--heading-font);line-height:1.25}
+dialog h3{font:600 19px/1.3 var(--heading-font);margin:20px 0 12px}
+.miniLabMap dd{font-size:14px;line-height:1.4}
+#standalone{font-size:14px}
+#midiDetails,#midiActivity{font:12px/1.5 monospace;overflow-wrap:anywhere}
+#toast{max-width:calc(100% - 32px);width:max-content;font-size:14px;text-align:center;pointer-events:none}
+#tutorialCard{font-size:16px;max-height:calc(100dvh - 32px);overflow:auto}
+#tutorialCard h2{font-family:var(--heading-font)}
+.danceHint,.chickenKitLegend{font-size:13px}
+
+@media(max-width:1180px){
+ .transportPanel .transport{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'master readouts' 'extras swing' 'midi status';gap:8px 16px}
+ .transportOutput{justify-content:flex-start}
+ .transportReadouts{gap:20px}
+ .patternTools{grid-template-columns:minmax(0,1fr) auto 34px}
+ #patterns{grid-column:1/-1}
+ #patternName{width:145px;justify-self:end}
+}
+@media(max-width:1080px){
+ .pianoControlBar{grid-template-columns:minmax(0,1fr)}
+ .pianoControlBar #lowerTransport{justify-self:end;border-top:1px solid var(--line);width:100%;padding-top:5px;justify-content:flex-end}
+}
+@media(max-width:760px){
+ body>header{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;min-height:64px}
+ body>header .project{grid-column:1/-1;grid-row:2}
+ #title{font-size:clamp(28px,5vw,36px)}
+ .intro{flex-wrap:wrap;align-items:center}
+ .intro>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+ .intro .eyebrow{font-size:11px;max-width:60%}
+ .demoAction{margin:0;flex:none}
+ .fileActions:not(.demoAction){width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .fileActions button{justify-content:center;font-size:13px;padding:7px 6px}
+ .transportPanel .transport{grid-template-areas:'readouts readouts' 'master swing' 'midi midi' 'extras extras' 'status status';padding:10px 12px;gap:9px 10px}
+ .transportReadouts{gap:24px}
+ .transportLeftTop{justify-content:center}
+ .transportLeftTop .master{align-items:center;gap:2px}
+ .transport>.swingLabel{flex-wrap:wrap;column-gap:8px;row-gap:0;max-width:180px}
+ .transportOutput,.midiControls{justify-content:center;width:100%}
+ .transportOutput :is(#midi,#midiQuantize){font-size:13px;min-width:0;flex:1;padding:6px}
+ .transportExtras{justify-content:center}
+ .transportMidiBottom{justify-content:center}
+ .transportMidiBottom .status{font-size:12px}
+ .transportShelf{padding:5px 8px}
+ .sectionhead,.patternTools,.songTools{padding:10px 12px}
+ .arrangement .sectionhead{flex-wrap:wrap}
+ .arrangement .modeButtons button{font-size:21px}
+ .sectionhead .patternActions{margin-left:auto}
+ .sectionhead .patternActions button{font-size:12px;padding-inline:8px}
+ .songTools>button{font-size:12px;padding-inline:7px}
+ .scroll{padding:8px 12px}
+ .sequencerfoot,.pianofoot{padding:8px 12px}
+ .pianoControlBar .soundbody{grid-template-columns:135px 220px minmax(0,1fr);gap:8px}
+ .pianoControlBar .soundSummary{width:135px}
+ .pianoControlBar .knobRow{gap:0}
+ .pianoControlBar .soundbody .knob{min-width:40px}
+ .pianoControlBar .soundbody .knob:last-child{min-width:56px}
+ .rollwrap{padding-inline:12px}
+}
+@media(max-width:900px){
+ .pianoControlBar .soundbody{grid-template-columns:135px minmax(0,1fr)}
+ .pianoControlBar .expressionControls{justify-content:flex-end}
+ .pianoControlBar .soundShaping{grid-column:1/-1}
+ .pianoControlBar .knobRow{justify-content:space-around}
+ .miniLabMap{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+ #songSlots{column-gap:4px}
+ #songSlots>.songSlot>button:first-child{font-size:0;padding-inline:0;min-height:28px}
+ #songSlots>.songSlot>button:first-child::before{font:12px monospace}
+ .songLabel{gap:4px 7px}
+ .songLabel small{flex-basis:100%}
+ #songSelection{font-size:12px}
+ .piano .sectionhead>div:last-child{gap:5px}
+ .piano .sectionhead :is(#length,#selectNotes,#copyNotes,#pasteNotes,#fullLevel,#clearNotes){padding-inline:8px}
+ dialog{padding:20px}
+ #drumMidiPads,.miniLabMap{grid-template-columns:1fr 1fr}
+ #primaryTransport{gap:4px;width:100%;justify-content:space-between}
+ #primaryTransport button{flex:1;padding:4px 5px;font-size:13px;min-width:0}
+ #primaryTransport :is(#stop,#undo,#redo){min-width:0}
+ .transportLeftTop .master label,.transport>.swingLabel{font-size:12px}
+ .pianoControlBar{padding-inline:8px}
+ .pianoControlBar .transportStrip{width:100%;justify-content:space-between}
+ .pianoControlBar .transportStrip button{flex:1;padding-inline:5px}
+ .pianoControlBar .soundbody{grid-template-columns:125px minmax(0,1fr);gap:6px}
+ .pianoControlBar .soundSummary{width:125px}
+ .pianoControlBar .expressionControls .field{width:65px;font-size:10px}
+ .pianoControlBar #centerBend{padding-inline:3px;font-size:10px}
+ #toast{bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.fileActions button[aria-busy=true] .fileIcon{animation:none}}
