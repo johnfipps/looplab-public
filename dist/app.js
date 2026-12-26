@@ -148,8 +148,13 @@ function updateHistoryButtons(){
 function persistProject(snapshot){
  try{
   localStorage.setItem('looproom-v2',snapshot);
-  $('saveState').textContent='Saved on this device';
- }catch{$('saveState').textContent='Use Save project to keep your work'}
+  $('saveState').textContent='Auto-saved in this browser';
+  $('saveState').classList.remove('saveFailed');
+ }catch{
+  if(!$('saveState').classList.contains('saveFailed'))toast('Autosave unavailable. Click SAVE to download your project.');
+  $('saveState').classList.add('saveFailed');
+  $('saveState').textContent='Not saved locally · Click SAVE';
+ }
 }
 function save(group=null){
  const snapshot=JSON.stringify(project);
@@ -802,7 +807,29 @@ function clearNoteSelection(){
  selectedNotes.clear();
  pastingNotes=false;
 }
+let velocityGroup;
+const velocityControl=$('noteVelocity');
+velocityControl.onpointerdown=()=>{velocityGroup=Symbol()};
+velocityControl.oninput=()=>{
+ if(!selectedNotes.size)return;
+ for(const note of selectedNotes)note.velocity=velocityControl.valueAsNumber/100;
+ paintNotes();
+ save(velocityGroup??='velocity');
+};
+velocityControl.onchange=()=>{velocityGroup=null};
 function updateNoteTools(){
+ const count=selectedNotes.size;
+ const levels=[...selectedNotes].map(n=>Math.max(1,Math.round((n.velocity??.8)*100)));
+ const mixed=levels.some(value=>value!==levels[0]);
+ const label=mixed?'Mixed':count?levels[0]+'%':'—';
+ velocityControl.disabled=!count;
+ velocityControl.value=count?Math.round(levels.reduce((a,b)=>a+b,0)/count):80;
+ velocityControl.setAttribute('aria-valuetext',count?label+' for '+count+(count===1?' note':' notes'):'Select a note first');
+ $('velocityValue').textContent=label;
+ $('clearNotes').disabled=!part().notes.length;
+ $('copyNotes').textContent=count?'Copy ('+count+')':'Copy';
+ $('pasteNotes').textContent=pastingNotes?'Cancel':'Paste';
+ $('pasteNotes').title=pastingNotes?'Cancel paste (Esc)':'Paste at the next grid step you click (Ctrl/Cmd+V)';
  $('selectNotes').setAttribute('aria-pressed',selectingNotes);
  $('copyNotes').disabled=!selectedNotes.size;
  $('pasteNotes').disabled=!noteClipboard.length;
@@ -1118,19 +1145,26 @@ $('fullLevel').onclick=()=>{
  $('fullLevel').setAttribute('aria-pressed',project.fullLevel);
  save();
 };
-$('clearNotes').onclick=()=>{part().notes=[];clearNoteSelection();paintNotes();save()};$('clear').onclick=()=>{
- const target=pattern();
- $('clearPatternWarning').textContent='Clear all steps and notes in '+target.name+'?';
+function confirmClear(notesOnly){
+ const target=pattern(), index=selected;
+ const action=notesOnly?'Clear notes':'Clear pattern';
+ $('clearPatternTitle').textContent=action+'?';
+ $('confirmClearPattern').textContent=action;
+ $('clearPatternWarning').textContent=notesOnly
+  ? 'Remove all piano-roll notes from '+track().name+' in '+target.name+'? Step hits will stay.'
+  : 'Clear all steps and notes on all eight tracks in '+target.name+'?';
  $('confirmClearPattern').onclick=()=>{
   $('clearPatternDialog').close();
-  target.parts.forEach(part=>{part.steps.fill(false);part.notes=[]});
+  if(notesOnly)target.parts[index].notes=[];
+  else target.parts.forEach(part=>{part.steps.fill(false);part.notes=[]});
   clearNoteSelection();
-  renderSteps();
   paintNotes();
   save();
  };
  $('clearPatternDialog').showModal();
-};
+}
+$('clearNotes').onclick=()=>confirmClear(true);
+$('clear').onclick=()=>confirmClear(false);
 function loadProject(next,trackIndex=selected,commit=true){
  const oldPattern=patternId;
  if(commit){
@@ -1365,6 +1399,13 @@ document.addEventListener('keydown',event=>{
   if(key==='z'||key==='y'){
    event.preventDefault();
    $(event.shiftKey||key==='y'?'redo':'undo').click();
+   return;
+  }
+  if(key==='a'&&event.target.closest('.piano')&&part().notes.length){
+   event.preventDefault();
+   clearNoteSelection();
+   for(const note of part().notes)selectedNotes.add(note);
+   paintNotes();
    return;
   }
   if(key==='c'&&selectedNotes.size&&!getSelection()?.toString()){

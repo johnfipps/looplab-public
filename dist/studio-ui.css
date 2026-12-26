@@ -238,3 +238,12 @@ dialog h3{font:600 19px/1.3 var(--heading-font);margin:20px 0 12px}
  #toast{bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.fileActions button[aria-busy=true] .fileIcon{animation:none}}
+
+#saveState.saveFailed{color:#ffb291;font-weight:700}
+.piano .sectionhead>div:last-child{display:flex;flex-wrap:wrap;align-items:center}
+.piano .sectionhead .noteDynamics{display:inline-flex;align-items:center;gap:5px;height:32px;font-size:13px}
+#noteVelocity{width:76px;margin:0;accent-color:var(--accent,#c9f47e)}
+#noteVelocity:disabled{opacity:.45}
+#velocityValue{min-width:40px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+#copyNotes{min-width:76px}
+#pasteNotes{min-width:65px}
