@@ -94,6 +94,7 @@ export function recordNoteExpression(note,offset,{bend,mod}){
 
 function normalizeNote(note){
   const clean={pitch:note.pitch,step:note.step,length:note.length,velocity:clamp(note.velocity,0,1,.8)};
+  if(Number.isFinite(note.microDelay))clean.microDelay=clamp(note.microDelay,0,.18,0);
   if(Array.isArray(note.expression)){
     const points=note.expression.slice(0,256)
       .filter(point=>point&&Number.isFinite(point.offset)&&point.offset>=0&&point.offset<=note.length)

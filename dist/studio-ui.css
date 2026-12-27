@@ -247,3 +247,32 @@ dialog h3{font:600 19px/1.3 var(--heading-font);margin:20px 0 12px}
 #velocityValue{min-width:40px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
 #copyNotes{min-width:76px}
 #pasteNotes{min-width:65px}
+
+/* Piano roll teaching tools */
+#toggleTools,.musicRows :is(button,select){font:600 13px var(--ui-font);height:32px;padding:4px 9px}
+#toggleTools{white-space:nowrap}
+#toggleTools[aria-expanded=true],.musicRows [aria-pressed=true]{background:#33412b;color:var(--accent);border-color:#93b861}
+#musicTools{padding:10px 16px;background:#171e1b;border-block:1px solid var(--line)}
+.musicRows,.musicRows label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.musicRows+.musicRows{margin-top:7px}
+.musicRows span,.musicRows label{color:#c4cec7}
+.musicRows label:not(:first-child),.musicRows span{margin-left:6px}
+#feel{width:82px}
+#feelAmount{width:36px;font-variant-numeric:tabular-nums}
+#toolHint{margin-top:8px;color:#d4dcd6;font-size:13px;line-height:1.4}
+#roll .scaleTone:not(.active,.tail,.ghost,.current){background-image:linear-gradient(#b2d99c14,#b2d99c14)}
+#roll .tonic:not(.active,.tail,.ghost,.current){background-image:linear-gradient(#c3f17f2b,#c3f17f2b)}
+#roll .key.tonic{box-shadow:inset 5px 0 #85bf39}
+#roll .otherNote:not(.active,.tail,.ghost){outline:1px dashed var(--other);outline-offset:-3px}
+#roll .boxPick{box-shadow:inset 0 0 0 1px #dcff94;background-image:linear-gradient(#bde87830,#bde87830)}
+#roll.selectingNotes .note{touch-action:none}
+#laneWrap{overflow:hidden;background:#151a18;border-block:1px solid #38433c}
+#velocityLane{display:grid;height:88px;align-items:stretch;gap:1px;grid-template-columns:44px repeat(16,minmax(25px,1fr));font:11px var(--ui-font);color:#c1cdc4}
+#velocityLane>span{display:grid;place-items:center}
+.velStep{position:relative;background:#202724;display:flex;align-items:stretch;gap:1px;padding:3px 2px 19px}
+.velStep:nth-child(4n+2){background:#2a342e}
+.velStep::after{content:attr(data-number);position:absolute;inset:auto 0 2px;text-align:center;pointer-events:none}
+.velStep button{height:auto;flex:1;min-width:0;padding:0;border:0;border-radius:2px;touch-action:none;cursor:ns-resize;background:linear-gradient(to top,var(--track) var(--level),#101513 var(--level))}
+.velStep button.chosen{outline:1px solid white;outline-offset:-1px}
+.velStep button:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:700px){#musicTools{padding:8px}.musicRows label:not(:first-child),.musicRows span{margin-left:0}}

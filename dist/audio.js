@@ -146,12 +146,13 @@ export function playPatternStep(audio,tracks,pattern,bar,step,time){
   if(part.steps[step])audio.play(track,trackTriggerPitch(track.type),time,stepDuration*.8,part.velocities?.[step]??.8);
   for(const note of part.notes){
    if(Math.floor(note.step)!==step)continue;
-   const start=offset(note.step);
+   const delay=Math.min(note.microDelay??0,note.length*.4);
+   const start=offset(note.step+delay);
    const duration=Math.max(.03,offset(note.step+note.length)-start);
    const points=note.expression;
    const voice=audio.play(track,note.pitch,bar.time+start,duration,note.velocity??.8,false,points?.length?{}:undefined);
    for(const point of points??[]){
-    if(point.offset<=note.length)voice?.express(point,bar.time+offset(note.step+point.offset));
+    if(point.offset<=note.length)voice?.express(point,bar.time+offset(note.step+delay+point.offset*(1-delay/note.length)));
    }
   }
  });
