@@ -1,4 +1,4 @@
-import {compare,instruments} from './engine.js';
+import {compare,instruments} from './engine.js?v=3';
 const $=id=>document.getElementById(id);
 let ctx,current,pair,side=0,active=[],started,frame,request=0,registration;
 const canvas=document.querySelector('canvas'),g=canvas.getContext('2d');
@@ -104,7 +104,7 @@ $('offline').onclick=async()=>{
   await navigator.serviceWorker.register('./sw.js');
   registration=await navigator.serviceWorker.ready;
   const cache=await caches.open('sound-check-v1');
-  await cache.addAll(['./','./index.html','./listen.js?v=2','./engine.js','../audio.js','../core.js','../demo-song.js','../sounds.js','../science-chicken.svg','../vendor/fonts/fonts.css',...['dm-sans','space-grotesk'].flatMap(n=>[400,500,600,700].map(w=>'../vendor/fonts/'+n+'-'+w+'.woff')),...Object.keys(instruments).map(id=>new Request(id+'.ogg',{cache:'reload'}))]);
+  await cache.addAll(['./','./index.html','./listen.js?v=3','./engine.js?v=3','../banks.js','../audio.js','../core.js','../demo-song.js','../sounds.js','../science-chicken.svg','../vendor/fonts/fonts.css',...['dm-sans','space-grotesk'].flatMap(n=>[400,500,600,700].map(w=>'../vendor/fonts/'+n+'-'+w+'.woff')),...Object.keys(instruments).map(id=>new Request(id+'.ogg',{cache:'reload'}))]);
   $('cacheState').textContent='Saved for offline listening on this device.';
  }catch(e){$('cacheState').textContent='Could not save. Check your connection and browser storage.'}
  $('offline').disabled=false;

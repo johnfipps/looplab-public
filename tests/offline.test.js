@@ -69,7 +69,7 @@ test('offline navigation, revised controls and fonts work beneath a repository p
  worker.disconnect();
  const page=await worker.request(scope+'?launch=offline','navigate');
  assert.match(await page.text(),/id="primaryTransport"/);
- for(const path of ['studio-ui.css','app.js','vendor/fonts/dm-sans-600.woff','vendor/fonts/space-grotesk-500.woff']){
+ for(const path of ['studio-ui.css','app.js','vendor/fonts/dm-sans-600.woff','banks.js','listen/drums.ogg','listen/pbass.ogg','listen/piano.ogg','listen/epiano.ogg','listen/eguitar.ogg','listen/fuzzguitar.ogg','vendor/fonts/space-grotesk-500.woff']){
   const response=await worker.request(scope+path+'?version=45');
   assert.equal(response.status,200,path);
   assert.ok((await response.arrayBuffer()).byteLength>0,path);

@@ -1,8 +1,9 @@
+import {BankPool} from './banks.js';
 import {scales,chords,inScale,snap,shift,fits,intersects,humanize} from './music-tools.js';
 import {createDanceStage} from './dance-stage.js';
 import {MAX_SONG_BARS,clamp,stepOffset,noteOffset,gridPosition,midiEventTime,midiRecordPosition,midiNoteLength,writeMidiHit,emptyPattern,takePatternColor,copy,resizeNote,recordNoteExpression,INSTRUMENTS,INSTRUMENT_GROUPS,defaultDrumMidi,drumMidiPreset,miniLabMixerTarget,isMiniLabInput,routeMidiNote,learnDrumNote,PRESETS,ENVELOPES,KITS,DRUM_TYPES,MODELED_INSTRUMENTS,ENGINES,applyDrumKit,currentKit,isTrackAudible,trackTriggerPitch,DEMO_TITLE,demoProject,freshProject,normalize} from './core.js?v=48';
-import {StudioAudio,playPatternStep,renderSong,filterCutoff} from './audio.js?v=48';
-const $=id=>document.getElementById(id), audio=new StudioAudio();
+import {StudioAudio,playPatternStep,renderSong,filterCutoff} from './audio.js?v=49';
+const $=id=>document.getElementById(id), audio=new StudioAudio(new BankPool());
 const secondaryTransport=$('primaryTransport').cloneNode(true);
 secondaryTransport.id='secondaryTransport';
 secondaryTransport.setAttribute('aria-label','Piano roll transport');
@@ -1198,6 +1199,7 @@ async function play(){
  if(request!==transportRequest)return;
  playing=true;
  const resume=pausedPlayback;
+ if(!resume)audio.banks.reset();
  pausedPlayback=null;
  const countIn=project.countIn&&!resume;
  phase=countIn?'countin':'playing';
@@ -1357,7 +1359,11 @@ $('title').oninput=()=>{
  project.title=title.value;
  save('title');
 };
-function changeInstrument(i,choice){let t=project.tracks[i],old=INSTRUMENTS[t.type];if(choice.includes(':')){[t.kit,t.type]=choice.split(':')}else t.type=choice;Object.assign(t,MODELED_INSTRUMENTS[t.type]?.envelope||ENVELOPES[t.type]);if(t.type==='synth'){let {name,...settings}=PRESETS.warm;Object.assign(t,settings);t.preset='warm'}if(!t.customName&&(t.name===old||t.name==='Synth'||t.name.startsWith('Track ')))t.name=INSTRUMENTS[t.type];renderSound();renderSteps();audio.prepareTrack(t).catch(()=>{});renderTrackHeading();save();$('instrument-'+i).focus({preventScroll:true})}
+function prepareSounds(){
+ if(!audio.ctx)return;
+ audio.ready=audio.prepareTracks(project.tracks).catch(()=>toast('Using built-in sounds while loading.'));
+}
+function changeInstrument(i,choice){let t=project.tracks[i],old=INSTRUMENTS[t.type];if(choice.includes(':')){[t.kit,t.type]=choice.split(':')}else t.type=choice;Object.assign(t,MODELED_INSTRUMENTS[t.type]?.envelope||ENVELOPES[t.type]);if(t.type==='synth'){let {name,...settings}=PRESETS.warm;Object.assign(t,settings);t.preset='warm'}if(!t.customName&&(t.name===old||t.name==='Synth'||t.name.startsWith('Track ')))t.name=INSTRUMENTS[t.type];renderSound();renderSteps();prepareSounds();renderTrackHeading();save();$('instrument-'+i).focus({preventScroll:true})}
 $('preset').onchange=()=>{let t=track();t.preset=$('preset').value;if(t.preset==='custom'){save();return}let {name,...settings}=PRESETS[t.preset];Object.assign(t,settings);renderSound();save()};['wave','tone'].forEach(k=>$(k).oninput=()=>{track()[k]=k==='wave'?$(k).value:+$(k).value;track().preset='custom';$('preset').value='custom';updateSoundLabels();save('sound-'+k+'-'+selected)});
 async function auditionTrack(t){const request=transportRequest;await audio.init(project.master);if(request!==transportRequest)return;let voice=audio.play(t,trackTriggerPitch(t.type),audio.ctx.currentTime,.65,.8,true,studioExpression);if(voice){screenVoices.add(voice);setTimeout(()=>{voice.release();screenVoices.delete(voice)},650)}}
 
@@ -1408,7 +1414,7 @@ function loadProject(next,trackIndex=selected,commit=true){
  drag=null;
  render();
  audio.volume(project.master);
- audio.prepareTracks(project.tracks).catch(()=>{});
+ prepareSounds();
  if(commit)save();
 }
 function downloadProject(){
@@ -1454,7 +1460,7 @@ $('exportSongForm').onsubmit=async event=>{
  button.title='Rendering MP3…';
  toast('Rendering your song as MP3…');
  try{
-  const blob=await encodeSong(await renderSong(snapshot));
+  const blob=await encodeSong(await renderSong(snapshot,audio.banks.fork()));
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;
   link.download=(name.replace(/[<>:"/\\|?*]/g,'-').replace(/[. ]+$/,'')||'looplab')+'.mp3';
@@ -1922,7 +1928,7 @@ $('pitch').ondblclick=()=>{$('pitch').value=0;$('pitch').oninput()};
 function wireKnob(input){let movement=null;input.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();input.focus();input.setPointerCapture(e.pointerId);movement={x:e.clientX,y:e.clientY,value:+input.value,id:e.pointerId}});input.addEventListener('pointermove',e=>{if(!movement)return;let scale=(Number(input.max)-Number(input.min))/170;input.value=String(movement.value+(movement.y-e.clientY+(e.clientX-movement.x)*.4)*scale);input.dispatchEvent(new Event('input',{bubbles:true}))});input.addEventListener('pointerup',()=>movement=null);input.addEventListener('pointercancel',()=>movement=null);input.addEventListener('lostpointercapture',()=>movement=null)}
 for(const input of document.querySelectorAll('.knob input'))wireKnob(input);
 $('drumKit').innerHTML='<option value="mixed" disabled>Mixed kit</option>'+Object.entries(KITS).map(([k,v])=>'<option value="'+k+'">'+v.name+'</option>').join('');
-$('drumKit').onchange=()=>{applyDrumKit(project,$('drumKit').value);for(let v of [...audio.voices])if(project.tracks.slice(0,4).includes(v.track))v.kill();renderSteps();renderSound();audio.prepareTracks(project.tracks.slice(0,4)).catch(()=>{});renderTrackHeading();save();toast('Kit applied to tracks 1–4. Individual sounds are available in Instrument.')};
+$('drumKit').onchange=()=>{applyDrumKit(project,$('drumKit').value);for(let v of [...audio.voices])if(project.tracks.slice(0,4).includes(v.track))v.kill();renderSteps();renderSound();prepareSounds();renderTrackHeading();save();toast('Kit applied to tracks 1–4. Individual sounds are available in Instrument.')};
 $('engine').onchange=()=>{track().engine=$('engine').value;audio.prepareTrack(track()).catch(()=>{});save()};
 for(const dialog of document.querySelectorAll('dialog')){
  const close=button('×',()=>dialog.close('cancel'),'dialogClose');
