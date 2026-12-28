@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound check · LoopLab!</title><link rel="icon" href="../science-chicken.svg"><link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101513;color:#f2f5ed;font:16px 'DM Sans',sans-serif}main{width:min(880px,94%);margin:4vh auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:28px}img{width:58px;vertical-align:middle}b,h1{font-family:'Space Grotesk',sans-serif}b{font-size:26px}a,small{color:#c5f57b}small{letter-spacing:2px;font-weight:700}h1{font-size:clamp(30px,6vw,48px);margin:6px 0}p{margin:6px 0 18px;color:#bdcac2;line-height:1.5}section{background:#191f1d;padding:clamp(12px,3vw,24px);border:1px solid #34413c;border-radius:16px;margin-top:16px}button{border:1px solid #47524e;border-radius:8px;padding:11px;background:#252d29;color:inherit;font:600 15px 'DM Sans',sans-serif;cursor:pointer}button:hover{border-color:#c5f57b}button:disabled{opacity:.5;cursor:wait}nav button{flex:auto}button[aria-pressed=true]{color:#d5ff99;border-color:#99ca61;background:#314028}#ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ab button{font-size:18px;text-align:left;padding:14px}#ab button[aria-pressed=true]{color:#121712;background:#c5f57b}#ab #B[aria-pressed=true]{background:#90d4ff;border-color:#90d4ff}canvas{display:block;width:100%;height:110px;margin:14px 0;border-radius:8px;background:#101513}#play{background:#c5f57b;color:#101513;min-width:114px}#status{font-size:14px;color:#bccbc5}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:10px 4px;border-bottom:1px solid #36413b}td:first-child,th:first-child{text-align:left}h2{font-size:20px;margin:0}section p:last-child{font-size:14px;margin:14px 0 0}footer{margin:20px 0 40px;font-size:14px;color:#c2ccc5}
+</style></head><body><main>
+<header><b><img src="../science-chicken.svg" alt=""> looplab!</b><a href="../">Back to studio</a></header>
+<small>AUDIO ENGINE 2.0 &nbsp; / &nbsp; PREVIEW</small><h1>Sound check</h1>
+<p>Play a test, then switch between A and B as it loops. Both use the same notes and velocities, matched for average signal level.</p>
+<nav aria-label="Instrument"></nav>
+<section><p id="hint"></p><div id="ab"><button id="A" aria-pressed="true">A · Current</button><button id="B" aria-pressed="false">B · New samples</button></div>
+<canvas width="1400" height="180" aria-label="Waveform and playback position"></canvas>
+<div class="line"><button id="play" disabled>▶ Play</button><span id="status" role="status">Preparing…</span><label><input type="checkbox" id="loop" checked> Loop</label></div></section>
+<section><div class="line"><h2>On this device</h2><button id="test" disabled>Run 24-note test</button></div>
+<p id="info"></p><table><thead><tr><th>Measurement</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table>
+<p>Preparation includes generation or decoding, excluding download. Memory counts retained mono samples only. Render time measures offline processing, not live latency. The silent test schedules four bursts of 24 notes.</p></section>
+<footer><button id="offline">Keep all six offline</button> <span id="cacheState" role="status"></span></footer>
+</main><script type="module" src="listen.js"></script></body></html>
