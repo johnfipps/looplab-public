@@ -34,9 +34,10 @@ def render(name,n,level):
         x=np.zeros_like(t)
         if name=='epiano':
             phase=2*np.pi*f*t
-            x=np.sin(phase+(.22+1.8*v)*np.sin(phase*2.002)*exp(-t*5))
-            x+=.32*v*tone(f*4.98)*exp(-t*14)+.15*tone(f*1.002)
-            x=np.tanh(x*(.8+v))*exp(-t*1.36)*(1+.06*tone(4.9))
+            x=np.sin(phase+(.09+.86*v)*np.sin(phase*2.002)*exp(-t*5))
+            x+=.075*v*tone(f*4.98)*exp(-t*21)+.15*tone(f*1.002)
+            x=np.tanh(x*(.73+.52*v))*exp(-t*1.36)*(1+.06*tone(4.9))
+            x=filt(x,max(2.1*f,1250+850*v))*np.minimum(t/.007,1)
         else:
             piano=name=='piano'
             bass=name=='pbass'
@@ -48,12 +49,20 @@ def render(name,n,level):
                 if piano: wave+=.45*tone(freq,.0013)+.32*tone(freq,-.00083)
                 decay=(1.24 if piano else .73 if fuzz else 1.64)+k*(.24 if piano else .33)
                 x+=a*wave*exp(-t*decay-k*(1-v)*.29)
-            x+=filt(noise,3500)*exp(-t*105)*(.016+.12*v)
+            x+=filt(noise,3500)*exp(-t*105)*((.003+.012*v) if bass else (.016+.12*v))
             if fuzz or name=='eguitar':
-                x=np.tanh(x*((4+10*v) if fuzz else (1.2+1.75*v)))
-                x=filt(filt(x,95,'highpass'),3700 if fuzz else 5500)
-                x+=.17*filt(x,[1250,2200],'bandpass')
-            if bass:x=filt(np.tanh(x*1.9),900+2600*v)
+                if fuzz:
+                    # Bias the clipper and emphasize upper mids before the cabinet.
+                    drive=(x+.52*filt(x,820,'highpass'))*(8+18*v)
+                    x=np.clip(drive+.16*np.tanh(drive*drive),-1,1)
+                else:
+                    x=np.tanh(x*(1.2+1.75*v))
+                x=filt(filt(x,95,'highpass'),4450 if fuzz else 5500)
+                x+=(.42 if fuzz else .17)*filt(x,[1250,2200],'bandpass')
+            if bass:
+                # Roll off the pluck and damp the ringing upper partials.
+                x=filt(np.tanh(x*1.35),max(f*1.5,520+660*v))
+                x*=np.minimum(t/.012,1)*exp(-.72*t)
             if piano:x+=.047*tone(f*2.004)*exp(-t*1.3)
     x*=np.minimum(t/.001,1)*np.clip((secs-t)/.065,0,1)**2
     rms=np.mean(x[:9600]**2)**.5

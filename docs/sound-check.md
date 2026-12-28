@@ -19,7 +19,7 @@ Median milliseconds across three warm runs in headless Chromium. Each run schedu
 | Electric guitar | 33.9 | 30.3 | 124.0 | 126.9 | 1.09 | 3.85 |
 | Fuzz guitar | 45.2 | 55.8 | 108.0 | 122.1 | 1.09 | 3.85 |
 
-The six Ogg files total 851,720 bytes. All B banks together would hold about 22.5 MiB of decoded mono sample data. Figures exclude temporary buffers, rendered clips, effects, audio contexts, browser overhead and the rest of the app. The lab renders offline, so it cannot measure live MIDI latency or detect audio dropouts in the full studio.
+These timings describe the first preview. Preview 02 softens the P-Bass and Rhodes attack and adds a harder fuzz clipping stage. Its six Ogg files total 895,311 bytes. All B banks together would hold about 22.5 MiB of decoded mono sample data. Figures exclude temporary buffers, rendered clips, effects, audio contexts, browser overhead and the rest of the app. The lab renders offline, so it cannot measure live MIDI latency or detect audio dropouts in the full studio.
 
 On a classroom Chromebook run the test three times per instrument, compare the middle results, then disconnect Wi-Fi after saving offline and reopen the page. Prioritize piano and Rhodes for a live trial if the sound wins. Test live MIDI, voice limits and switching under sequencer load before replacing production sounds.
 

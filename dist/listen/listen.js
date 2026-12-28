@@ -68,7 +68,7 @@ async function load(id,stress=false){
  document.querySelector('tbody').replaceChildren();
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.id===id);
  try{
-  const response=await fetch(id+'.ogg');
+  const response=await fetch(id+'.ogg',{cache:'no-cache'});
   if(!response.ok)throw Error('Bank unavailable');
   const bytes=await response.arrayBuffer(),size=bytes.byteLength;
   if(token!==request)return;
@@ -104,7 +104,7 @@ $('offline').onclick=async()=>{
   await navigator.serviceWorker.register('./sw.js');
   registration=await navigator.serviceWorker.ready;
   const cache=await caches.open('sound-check-v1');
-  await cache.addAll(['./','./index.html','./listen.js','./engine.js','../audio.js','../core.js','../demo-song.js','../sounds.js','../science-chicken.svg','../vendor/fonts/fonts.css',...['dm-sans','space-grotesk'].flatMap(n=>[400,500,600,700].map(w=>'../vendor/fonts/'+n+'-'+w+'.woff')),...Object.keys(instruments).map(id=>id+'.ogg')]);
+  await cache.addAll(['./','./index.html','./listen.js?v=2','./engine.js','../audio.js','../core.js','../demo-song.js','../sounds.js','../science-chicken.svg','../vendor/fonts/fonts.css',...['dm-sans','space-grotesk'].flatMap(n=>[400,500,600,700].map(w=>'../vendor/fonts/'+n+'-'+w+'.woff')),...Object.keys(instruments).map(id=>new Request(id+'.ogg',{cache:'reload'}))]);
   $('cacheState').textContent='Saved for offline listening on this device.';
  }catch(e){$('cacheState').textContent='Could not save. Check your connection and browser storage.'}
  $('offline').disabled=false;
